@@ -25,7 +25,7 @@ END {
         if(k) {period=z-prev; if(k==1 || period<minp)minp=period; if(period>maxp)maxp=period; total+=period}
         prev=z; k++
     }
-    printf "mean_Cd_sampled=%.8g lift_peak_to_peak=%.8g settled_candidate_cycles=%d\n",d/m,hi-lo,k>0?k-1:0
+    printf "mean_Cd_sampled=%.8g lift_peak_to_peak=%.8g settled_candidate_cycles=%d\n",d/m,hi-lo,(k>0?k-1:0)
     if(k<9 || total<=0) {print "frequency_status=inconclusive_cycles"; exit}
     freq=(k-1)/total; st=freq*0.1/0.1
     printf "frequency_Hz=%.8g Strouhal=%.8g period_spread_fraction=%.8g\n",freq,st,(maxp-minp)/ (total/(k-1))
