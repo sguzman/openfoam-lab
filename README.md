@@ -28,7 +28,9 @@ Reference: [Nixpkgs OpenGL notes](https://github.com/NixOS/nixpkgs/blob/master/d
 
 ## Active experiment
 
-[E02 fluid maze](cases/fluid-maze/README.md): implemented, pending local smoke test. Use `nix develop -c bash scripts/lab run fluid-maze smoke` first. Do not start full baseline until smoke passes.
+[E03 dam break](cases/dam-break/README.md): implemented, pending local smoke test. Use `nix develop -c bash scripts/lab run dam-break smoke` first. Do not start full baseline until smoke passes.
+
+[E02 fluid maze](cases/fluid-maze/README.md): completed exploration; smoke diagnostics passed, full diagnostics and dye bounds not reviewed.
 
 [E01 cylinder wake](cases/cylinder-wake/README.md): completed exploration; strict period stability remains inconclusive, parked.
 

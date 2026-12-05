@@ -39,6 +39,7 @@ case "${1:-help}" in
     blockMesh 2>&1 | tee log.blockMesh
     checkMesh 2>&1 | tee log.checkMesh
     grep -q 'Mesh OK' log.checkMesh || die "Mesh check did not report Mesh OK"
+    if [[ -f initialize.sh ]]; then bash initialize.sh; fi
     "$solver" 2>&1 | tee log.solver
     grep -q '^End[[:space:]]*$' log.solver || die "Solver did not report End"
     if [[ -f validate.sh ]]; then bash validate.sh; fi
