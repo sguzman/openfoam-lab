@@ -44,7 +44,6 @@ case "${1:-help}" in
   view)
     name="${2:?Specify a case name}"
     case_name "$name"
-    need paraview
     if [[ -n "${3:-}" ]]; then
       [[ "$3" =~ ^[a-zA-Z0-9_-]+$ ]] || die "Invalid run name"
       dir="$root/runs/$name/$3"
@@ -53,7 +52,22 @@ case "${1:-help}" in
       dir="$(cat "$root/runs/$name/latest")"
     fi
     [[ -f "$dir/case.foam" ]] || die "No completed case at $dir"
-    exec paraview --data="$dir/case.foam"
+    renderer="${LAB_RENDERER:-auto}"
+    if [[ "$renderer" == auto ]]; then
+      if [[ ! -e /etc/NIXOS ]] && command -v lab-paraview-software >/dev/null; then
+        renderer=software
+      else
+        renderer=native
+      fi
+    fi
+    case "$renderer" in
+      software) viewer=lab-paraview-software ;;
+      native) viewer=paraview ;;
+      *) die "LAB_RENDERER must be auto, software, or native" ;;
+    esac
+    need "$viewer"
+    printf 'Opening %s with %s rendering\n' "$dir" "$renderer"
+    exec "$viewer" --data="$dir/case.foam"
     ;;
   help|-h|--help)
     echo 'Usage: bash scripts/lab {doctor|list|run CASE|view CASE [RUN]}'

@@ -18,6 +18,14 @@ The cavity is a small 2D incompressible-flow smoke case, not a research campaign
 
 `scripts/lab list` lists available cases (run with bash). No generated mesh, solver outputs, or logs belong in Git. Delete unwanted runs manually.
 
+## Visualization on non-NixOS Linux
+
+The Nix ParaView 6.0.1 build failed to initialize GLX/EGL on the EndeavourOS desktop, despite a successful solver run. The viewer now defaults to a process-local Nix Mesa/llvmpipe wrapper on non-NixOS (requires a working X11/XWayland display). This is a proposed fix, pending local verification. It changes no system drivers and does not require rerunning simulations.
+
+After pulling the patch, run `nix develop -c bash scripts/lab view cavity` to reopen the existing completed run. A first launch may fetch Mesa dependencies. On NixOS the default remains native rendering. Override with `nix develop -c env LAB_RENDERER=native bash scripts/lab view cavity` or `LAB_RENDERER=software` in the same position. A host-installed ParaView can also be used outside Nix with `bash scripts/lab view cavity`.
+
+Reference: [Nixpkgs OpenGL notes](https://github.com/NixOS/nixpkgs/blob/master/doc/packages/opengl.section.md).
+
 ## Scope
 
 - Reproducible local cases and small experiments.
@@ -29,4 +37,4 @@ See [project state](STATUS.md) and [experiment ideas](docs/experiments.md).
 
 ## Environment status
 
-OpenCFD OpenFOAM is selected via nixpkgs unstable because the package is not available on the older stable channel. The first Nix execution generates a lock file; commit it once resolved and verified. Runtime and GUI verification are pending. The lab does not claim a successful simulation until the solver and checks have actually completed.
+The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView GUI verification remains pending; the proposed graphics workaround is untested. No mesh-convergence or scientific benchmark claim is made.
