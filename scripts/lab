@@ -20,6 +20,9 @@ case "${1:-help}" in
   run)
     name="${2:?Specify a case name}"
     case_name "$name"
+    profile="${3:-full}"
+    [[ "$profile" == full || ( "$profile" == smoke && -f "$root/cases/$name/prepare.sh" ) ]] || die "Unsupported run profile"
+    export LAB_PROFILE="$profile"
     need blockMesh; need checkMesh
     dir="$root/runs/$name/$(date -u +%Y%m%dT%H%M%S)-$$"
     mkdir -p "$root/runs/$name"
@@ -27,6 +30,8 @@ case "${1:-help}" in
     cp -R "$root/cases/$name/." "$dir/"
     chmod -R u+w "$dir"
     cd "$dir"
+    printf '%s\n' "$profile" > run-profile
+    if [[ -f prepare.sh ]]; then bash prepare.sh; fi
     solver="$(awk '$1 == "application" {gsub(/;/,"",$2); print $2; exit}' system/controlDict)"
     [[ "$solver" =~ ^[a-zA-Z0-9_]+$ ]] || die "Invalid or missing application"
     need "$solver"
@@ -70,7 +75,7 @@ case "${1:-help}" in
     exec "$viewer" --data="$dir/case.foam"
     ;;
   help|-h|--help)
-    echo 'Usage: bash scripts/lab {doctor|list|run CASE|view CASE [RUN]}'
+    echo 'Usage: bash scripts/lab {doctor|list|run CASE [smoke|full]|view CASE [RUN]}'
     ;;
   *) die "Unknown command: $1";;
 esac

@@ -1,4 +1,4 @@
-# E01 — Cylinder wake (proposal; not authorized)
+# E01 — Cylinder wake (approved design)
 
 ## Aim
 
@@ -29,4 +29,4 @@ Show alternating vortices arising naturally as an incompressible fluid passes a 
 
 ## Scope gate
 
-This is only a suggested experiment. The user may choose something else. Do not implement or execute until selected. No website, Domitra, remote simulations, or GPU dependency.
+Authorized 2026-12-05. Implemented baseline and smoke profile under cases/cylinder-wake. Execute smoke first; full run only after smoke succeeds. No actual solver result yet. No website, Domitra, remote simulations, or GPU dependency.

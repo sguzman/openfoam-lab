@@ -26,6 +26,10 @@ After pulling the patch, run `nix develop -c bash scripts/lab view cavity` to re
 
 Reference: [Nixpkgs OpenGL notes](https://github.com/NixOS/nixpkgs/blob/master/doc/packages/opengl.section.md).
 
+## Active experiment
+
+[E01 cylinder wake](cases/cylinder-wake/README.md): authorized, implemented, pending local smoke test. Use `nix develop -c bash scripts/lab run cylinder-wake smoke` first. Do not start full baseline until smoke passes.
+
 ## Scope
 
 - Reproducible local cases and small experiments.
