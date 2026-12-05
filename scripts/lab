@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null || die "Missing $1; enter the Nix environment."; }
+case_name() {
+  [[ "$1" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || die "Invalid case name"
+  [[ -d "$root/cases/$1/system" ]] || die "Unknown case: $1"
+}
+case "${1:-help}" in
+  doctor)
+    for cmd in blockMesh checkMesh icoFoam; do need "$cmd"; command -v "$cmd"; done
+    blockMesh -help > /dev/null
+    icoFoam -help > /dev/null
+    if command -v paraview >/dev/null; then command -v paraview; else echo "ParaView not installed (headless environment?)"; fi
+    ;;
+  list)
+    for d in "$root"/cases/*; do [[ ! -d "$d/system" ]] || basename "$d"; done
+    ;;
+  run)
+    name="${2:?Specify a case name}"
+    case_name "$name"
+    need blockMesh; need checkMesh
+    dir="$root/runs/$name/$(date -u +%Y%m%dT%H%M%S)-$$"
+    mkdir -p "$root/runs/$name"
+    mkdir "$dir"
+    cp -R "$root/cases/$name/." "$dir/"
+    chmod -R u+w "$dir"
+    cd "$dir"
+    solver="$(awk '$1 == "application" {gsub(/;/,"",$2); print $2; exit}' system/controlDict)"
+    [[ "$solver" =~ ^[a-zA-Z0-9_]+$ ]] || die "Invalid or missing application"
+    need "$solver"
+    printf 'Run directory: %s\n' "$dir"
+    blockMesh 2>&1 | tee log.blockMesh
+    checkMesh 2>&1 | tee log.checkMesh
+    grep -q 'Mesh OK' log.checkMesh || die "Mesh check did not report Mesh OK"
+    "$solver" 2>&1 | tee log.solver
+    grep -q '^End[[:space:]]*$' log.solver || die "Solver did not report End"
+    if [[ -f validate.sh ]]; then bash validate.sh; fi
+    touch case.foam
+    printf '%s\n' "$dir" > "$root/runs/$name/latest"
+    printf 'Completed: %s\n' "$dir"
+    ;;
+  view)
+    name="${2:?Specify a case name}"
+    case_name "$name"
+    need paraview
+    if [[ -n "${3:-}" ]]; then
+      [[ "$3" =~ ^[a-zA-Z0-9_-]+$ ]] || die "Invalid run name"
+      dir="$root/runs/$name/$3"
+    else
+      [[ -f "$root/runs/$name/latest" ]] || die "No completed run"
+      dir="$(cat "$root/runs/$name/latest")"
+    fi
+    [[ -f "$dir/case.foam" ]] || die "No completed case at $dir"
+    exec paraview --data="$dir/case.foam"
+    ;;
+  help|-h|--help)
+    echo 'Usage: bash scripts/lab {doctor|list|run CASE|view CASE [RUN]}'
+    ;;
+  *) die "Unknown command: $1";;
+esac

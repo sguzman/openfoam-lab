@@ -1,9 +1,9 @@
-# Ignore build outputs from performing a nix-build or `nix build` command
+# Nix and local tooling
 result
 result-*
-
-# Ignore automatically generated direnv output
-.direnv
-
-# Ignore NixOS interactive test driver history
+.direnv/
 **/.nixos-test-history
+
+# Generated simulations: never commit run data
+/runs/
+/.ci-run/
