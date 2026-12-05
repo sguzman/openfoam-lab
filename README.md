@@ -20,7 +20,7 @@ The cavity is a small 2D incompressible-flow smoke case, not a research campaign
 
 ## Visualization on non-NixOS Linux
 
-The Nix ParaView 6.0.1 build failed to initialize GLX/EGL on the EndeavourOS desktop, despite a successful solver run. The viewer now defaults to a process-local Nix Mesa/llvmpipe wrapper on non-NixOS (requires a working X11/XWayland display). This is a proposed fix, pending local verification. It changes no system drivers and does not require rerunning simulations.
+The Nix ParaView 6.0.1 build failed to initialize GLX/EGL on the EndeavourOS desktop, despite a successful solver run. The viewer now defaults to a process-local Nix Mesa/llvmpipe wrapper on non-NixOS (requires a working X11/XWayland display). The user verified successful launch and pressure-field rendering on the EndeavourOS desktop. It changes no system drivers and does not require rerunning simulations.
 
 After pulling the patch, run `nix develop -c bash scripts/lab view cavity` to reopen the existing completed run. A first launch may fetch Mesa dependencies. On NixOS the default remains native rendering. Override with `nix develop -c env LAB_RENDERER=native bash scripts/lab view cavity` or `LAB_RENDERER=software` in the same position. A host-installed ParaView can also be used outside Nix with `bash scripts/lab view cavity`.
 
@@ -37,4 +37,4 @@ See [project state](STATUS.md) and [experiment ideas](docs/experiments.md).
 
 ## Environment status
 
-The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView GUI verification remains pending; the proposed graphics workaround is untested. No mesh-convergence or scientific benchmark claim is made.
+The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView startup and pressure-field rendering verified by user screenshots with the software wrapper. Velocity playback and hardware acceleration are not independently verified. No mesh-convergence or scientific benchmark claim is made.
