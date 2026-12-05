@@ -37,4 +37,4 @@ See [project state](STATUS.md) and [experiment ideas](docs/experiments.md).
 
 ## Environment status
 
-The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView startup and pressure-field rendering verified by user screenshots with the software wrapper. Velocity playback and hardware acceleration are not independently verified. No mesh-convergence or scientific benchmark claim is made.
+The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView startup and pressure-field rendering verified by user screenshots with the software wrapper. Velocity magnitude rendering also verified by user screenshot. Visible playback and hardware acceleration remain unverified. No mesh-convergence or scientific benchmark claim is made.

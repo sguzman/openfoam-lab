@@ -2,7 +2,7 @@
 
 | Idea | What to observe | Validation target |
 | --- | --- | --- |
-| Cylinder wake | Alternating vortices, drag, lift | Strouhal number versus Reynolds number and published benchmark |
+| [Cylinder wake (E01 proposal)](proposals/E01-cylinder-wake.md) | Alternating vortices, drag, lift | Strouhal number versus Reynolds number and published benchmark |
 | Dam break | Water/air interface, splashing | Liquid volume conservation and front position |
 | Venturi tube | Pressure drop and acceleration | Continuity and Bernoulli limits |
 | Natural convection | Buoyancy and temperature fields | Nusselt number and energy balance |
