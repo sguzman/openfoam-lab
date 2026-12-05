@@ -26,9 +26,9 @@ After pulling the patch, run `nix develop -c bash scripts/lab view cavity` to re
 
 Reference: [Nixpkgs OpenGL notes](https://github.com/NixOS/nixpkgs/blob/master/doc/packages/opengl.section.md).
 
-## Active experiment
+## Experiments — project parked
 
-[E03 dam break](cases/dam-break/README.md): implemented, pending local smoke test. Use `nix develop -c bash scripts/lab run dam-break smoke` first. Do not start full baseline until smoke passes.
+[E03 dam break](cases/dam-break/README.md): implemented, parked before local smoke test at user request. No action required. If resumed, use `nix develop -c bash scripts/lab run dam-break smoke` first; do not start full baseline until smoke passes.
 
 [E02 fluid maze](cases/fluid-maze/README.md): completed exploration; smoke diagnostics passed, full diagnostics and dye bounds not reviewed.
 
