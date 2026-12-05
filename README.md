@@ -28,7 +28,9 @@ Reference: [Nixpkgs OpenGL notes](https://github.com/NixOS/nixpkgs/blob/master/d
 
 ## Active experiment
 
-[E01 cylinder wake](cases/cylinder-wake/README.md): authorized, implemented, pending local smoke test. Use `nix develop -c bash scripts/lab run cylinder-wake smoke` first. Do not start full baseline until smoke passes.
+[E02 fluid maze](cases/fluid-maze/README.md): implemented, pending local smoke test. Use `nix develop -c bash scripts/lab run fluid-maze smoke` first. Do not start full baseline until smoke passes.
+
+[E01 cylinder wake](cases/cylinder-wake/README.md): completed exploration; strict period stability remains inconclusive, parked.
 
 ## Scope
 
@@ -41,4 +43,4 @@ See [project state](STATUS.md) and [experiment ideas](docs/experiments.md).
 
 ## Environment status
 
-The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView startup and pressure-field rendering verified by user screenshots with the software wrapper. Velocity magnitude rendering also verified by user screenshot. Visible playback and hardware acceleration remain unverified. No mesh-convergence or scientific benchmark claim is made.
+The committed lock selects nixpkgs revision c555305170f8bdcc9d420912c04cdf3d6d61d08c. User-provided logs verify OpenFOAM v2512, 400-cell mesh generation, checkMesh, all 100 time steps through 0.5 s, and final-field smoke checks. ParaView startup and pressure-field rendering verified by user screenshots with the software wrapper. Velocity magnitude rendering also verified by user screenshot. Visible playback verified for cylinder wake; hardware acceleration remains unverified. No mesh-convergence or scientific benchmark claim is made.
